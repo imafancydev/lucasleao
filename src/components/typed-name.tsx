@@ -13,7 +13,7 @@ const TypedName = ({ name, className }: TypedNameProps) => {
   const typedNameRef = useRef(null);
   useEffect(() => {
     const typed = new Typed(typedNameRef.current, {
-      strings: [`<span>${name}</span>`],
+      strings: [name],
       typeSpeed: 50,
     });
     return () => {

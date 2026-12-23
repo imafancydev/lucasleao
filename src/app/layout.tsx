@@ -10,14 +10,14 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lucasleao.tech/"),
-  title: { default: "Lucas Leão", template: "" },
+  title: { default: "Lucas Leão", template: "%s | Lucas Leão" },
   description: "desenvolvedor de software",
   openGraph: {
     title: "Lucas Leão",
     description: "desenvolvedor de software",
     url: "https://www.lucasleao.tech/",
     siteName: "Lucas Leão",
-    locale: "en_US",
+    locale: "pt_BR",
     type: "website",
   },
   robots: {
@@ -43,8 +43,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="pt-BR" suppressHydrationWarning>
+      <body
+        className={`${inter.className} min-h-screen bg-white text-slate-950 antialiased transition-colors dark:bg-zinc-950 dark:text-slate-50`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

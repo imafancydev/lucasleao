@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import MainSection from "@/components/mainSection";
 import { sideProjects } from "@/constants/projects";
 import ProjectsItem from "./_components/projects-item";
+
+export const metadata: Metadata = {
+  title: "Projetos",
+};
 
 const SideProjects = () => {
   return (

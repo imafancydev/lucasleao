@@ -7,45 +7,32 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #171717;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #171722;
+  background: #52525b;
   border-radius: 999px;
 }
 
 @layer utilities {
   .lucasleao {
-    position: relative;
-  }
-  .lucasleao::after {
-    padding: inherit;
-    content: "Lucas Leão";
-    position: absolute;
-    left: 0;
-    height: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0;
-    transition: all 0.5s;
-    z-index: 1;
-    background: #7f00ff; /* fallback for old browsers */
-    background: -webkit-linear-gradient(
+    display: inline-block;
+    background-image: linear-gradient(
       to right,
-      #e100ff,
-      #7f00ff
-    ); /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(
-      to right,
-      #e100ff,
-      #7f00ff
-    ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-
+      #e100ff 0%,
+      #7f00ff 50%,
+      currentColor 50%,
+      currentColor 100%
+    );
+    background-size: 200% 100%;
+    background-position: 100% 0;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    transition: background-position 0.5s ease;
   }
-  .lucasleao:hover::after {
-    width: 100%;
+  .lucasleao:hover {
+    background-position: 0% 0;
   }
 }

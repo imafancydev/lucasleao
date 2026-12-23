@@ -14,16 +14,23 @@ const Header = ({ gitHubData }: IGitHubInfoProps) => {
   return (
     <header className="flex flex-col items-center justify-between sm:flex-row">
       <div className="my-5 flex items-center gap-4">
-        <Link href={gitHubData.html_url} target="_blank">
+        <Link
+          href={gitHubData?.html_url || "https://github.com/imafancydev"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Avatar>
-            <AvatarImage src={gitHubData.avatar_url} alt={gitHubData.name} />
-            <AvatarFallback />
+            <AvatarImage
+              src={gitHubData?.avatar_url}
+              alt={gitHubData?.name || "Lucas Leão"}
+            />
+            <AvatarFallback>LL</AvatarFallback>
           </Avatar>
         </Link>
       </div>
 
       <div className="mt-1 flex flex-row items-center text-lg">
-        <span>Hi, I m</span>
+        <span>Hi, I&apos;m</span>
         <div className="ml-2 inline-block text-nowrap px-2">
           <TypedName
             className="lucasleao text-lg font-bold"
@@ -44,7 +51,7 @@ const Header = ({ gitHubData }: IGitHubInfoProps) => {
             <Link href={"/projects"}>Projetos</Link>
           </li>
           <li>
-            <Link href={"/"}>Posts</Link>
+            <Link href={"/posts"}>Posts</Link>
           </li>
           <li>
             <ModeToggle></ModeToggle>

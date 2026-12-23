@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import MainSection from "@/components/mainSection";
 import BookItem from "./_components/book-item";
 import { portfolioBooks } from "@/constants/books";
+
+export const metadata: Metadata = {
+  title: "Livros",
+};
 
 const MyBooks = () => {
   return (

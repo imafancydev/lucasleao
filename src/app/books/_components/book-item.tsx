@@ -12,7 +12,7 @@ interface BookProps {
 
 export const BookItem = ({ book }: BookProps) => {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-xl p-2 shadow-[rgba(0,_0,_0,_0.4)_0px_30px_90px]">
+    <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-slate-200 p-2 shadow-lg dark:border-zinc-800 dark:shadow-[rgba(0,_0,_0,_0.4)_0px_30px_90px]">
       <div className="flex flex-col space-y-1 p-6">
         <Popover>
           <PopoverTrigger>
@@ -21,11 +21,11 @@ export const BookItem = ({ book }: BookProps) => {
             </h3>
           </PopoverTrigger>
           <PopoverContent>
-            <a>{book.name}</a>
+            <p className="text-sm font-medium">{book.name}</p>
           </PopoverContent>
         </Popover>
       </div>
-      <div className="h-max-[150px] flex h-full items-center justify-center rounded-md p-5">
+      <div className="flex h-full max-h-[150px] items-center justify-center rounded-md p-5">
         <Image
           src={book.icon[0]}
           width={200}

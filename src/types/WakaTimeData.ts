@@ -20,4 +20,23 @@ export type WakaTimeData = {
   };
 };
 
+export type WakaTimeCategory = {
+  name: string;
+  total_seconds: number;
+  percent: number;
+  digital: string;
+  decimal: string;
+  text: string;
+  hours: number;
+  minutes: number;
+};
+
+export type WakaTimeStatsData = {
+  data: {
+    human_readable_total: string;
+    categories: WakaTimeCategory[];
+  };
+};
+
 export type TWakaTimeData = WakaTimeData;
+export type TWakaTimeStatsData = WakaTimeStatsData;
