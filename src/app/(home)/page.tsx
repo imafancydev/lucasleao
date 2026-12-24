@@ -1,12 +1,15 @@
-import Link from "next/link";
-import { BiLogoGithub } from "react-icons/bi";
 import { SITE_CONFIG } from "@/config/site";
+import { fetchGitHubContributions } from "@/services/github";
 import { fetchWakaTimeMetrics } from "@/services/wakatime";
 import { MainSection } from "@/components/layout/main-section";
 import { CodingTag } from "@/components/shared/coding-tag";
+import { GitHubContributionGraph } from "./_components/github-contribution-graph";
 
 export default async function HomePage() {
-  const { codingHours, aiCodingHours } = await fetchWakaTimeMetrics();
+  const [{ codingHours, aiCodingHours }, contributions] = await Promise.all([
+    fetchWakaTimeMetrics(),
+    fetchGitHubContributions(),
+  ]);
 
   return (
     <MainSection className="text-2xl">
@@ -26,27 +29,16 @@ export default async function HomePage() {
             &#60;AI&nbsp;coding&nbsp;/&#62;
           </CodingTag>
         </div>
-        <h1 className="px-1 flex-center leading-relaxed">
+        <h1 className="px-1 text-center leading-relaxed">
           {SITE_CONFIG.description}
         </h1>
       </div>
 
-      <div className="my-6 flex flex-col gap-4 text-lg font-medium leading-relaxed text-ink-muted">
-        <p>Resolvendo problemas reais para pessoas comuns como propósito.</p>
-      </div>
+      <p className="mx-auto my-6 max-w-2xl text-center text-lg font-medium leading-relaxed text-ink-muted">
+        Resolvendo problemas reais para pessoas comuns como propósito.
+      </p>
 
-      <div className="my-2 flex flex-row gap-3 text-xs font-bold italic">
-        <Link
-          href={SITE_CONFIG.githubUrl}
-          data-cursor="block"
-          className="flex items-center gap-1 rounded-md border-b border-transparent px-[5px] py-[2px] text-ink-muted transition-all duration-300 hover:border-violet-500 hover:text-ink"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <BiLogoGithub size="20" />
-          <span className="ml-1">github</span>
-        </Link>
-      </div>
+      <GitHubContributionGraph data={contributions} />
     </MainSection>
   );
 }
