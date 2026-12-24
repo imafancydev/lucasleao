@@ -26,6 +26,9 @@ const config: Config = {
         ink: "rgb(var(--ink) / <alpha-value>)",
         "ink-muted": "rgb(var(--ink-muted) / <alpha-value>)",
       },
+      transitionTimingFunction: {
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

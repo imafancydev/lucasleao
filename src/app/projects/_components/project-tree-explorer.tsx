@@ -9,9 +9,9 @@ import {
   ProjectTreeNode,
 } from "@/types/portfolio";
 import {
+  DirectoryExplorer,
   SelectedDirectoryItem,
-  VimExplorer,
-} from "@/components/shared/vim-explorer";
+} from "@/components/shared/directory-explorer";
 
 interface ProjectTreeExplorerProps {
   tree: ProjectTreeNode[];
@@ -175,7 +175,7 @@ export function ProjectTreeExplorer({ tree }: ProjectTreeExplorerProps) {
   );
 
   return (
-    <VimExplorer
+    <DirectoryExplorer
       ariaLabel="Árvore de projetos"
       tree={tree}
       isFolder={isFolder}

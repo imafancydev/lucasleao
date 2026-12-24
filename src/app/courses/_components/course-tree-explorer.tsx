@@ -10,9 +10,9 @@ import {
   CourseTreeNode,
 } from "@/types/portfolio";
 import {
+  DirectoryExplorer,
   SelectedDirectoryItem,
-  VimExplorer,
-} from "@/components/shared/vim-explorer";
+} from "@/components/shared/directory-explorer";
 
 interface CourseTreeExplorerProps {
   tree: CourseTreeNode[];
@@ -189,7 +189,7 @@ export function CourseTreeExplorer({ tree }: CourseTreeExplorerProps) {
   );
 
   return (
-    <VimExplorer
+    <DirectoryExplorer
       ariaLabel="Árvore de cursos"
       tree={tree}
       isFolder={isFolder}

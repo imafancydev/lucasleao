@@ -16,7 +16,7 @@ export interface SelectedDirectoryItem<T extends DirectoryTreeBaseNode> {
   path: string;
 }
 
-interface VimExplorerProps<T extends DirectoryTreeBaseNode> {
+interface DirectoryExplorerProps<T extends DirectoryTreeBaseNode> {
   ariaLabel: string;
   tree: T[];
   isFolder: (node: T) => boolean;
@@ -91,7 +91,7 @@ function flattenVisibleItems<T extends DirectoryTreeBaseNode>(
   return result;
 }
 
-export function VimExplorer<T extends DirectoryTreeBaseNode>({
+export function DirectoryExplorer<T extends DirectoryTreeBaseNode>({
   ariaLabel,
   tree,
   isFolder,
@@ -99,7 +99,7 @@ export function VimExplorer<T extends DirectoryTreeBaseNode>({
   getExternalUrl,
   renderRowBadge,
   renderPreview,
-}: VimExplorerProps<T>) {
+}: DirectoryExplorerProps<T>) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() =>
     getInitialExpandedIds(tree, isFolder, getChildren),
   );
@@ -217,7 +217,7 @@ export function VimExplorer<T extends DirectoryTreeBaseNode>({
             >
               <span className="flex items-center gap-2 text-xs font-semibold tracking-wide">
                 <ChevronRightIcon
-                  className={`h-3.5 w-3.5 text-ink-muted/70 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`h-3.5 w-3.5 text-ink-muted/70 transition-transform duration-300 ease-smooth ${
                     isExpanded ? "rotate-90 text-ink" : ""
                   }`}
                 />
@@ -230,7 +230,7 @@ export function VimExplorer<T extends DirectoryTreeBaseNode>({
 
             {children.length > 0 && (
               <div
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-smooth ${
                   isExpanded
                     ? "grid-rows-[1fr] opacity-100"
                     : "grid-rows-[0fr] opacity-0"

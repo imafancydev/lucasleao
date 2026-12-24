@@ -38,7 +38,7 @@ export function BookItem({ book }: BookItemProps) {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="block"
-          className="relative block aspect-[2/3] w-36 overflow-hidden rounded-md bg-surface-muted shadow-md shadow-black/10 ring-1 ring-line/60 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 dark:shadow-black/40"
+          className="relative block aspect-[2/3] w-36 overflow-hidden rounded-md bg-surface-muted shadow-md shadow-black/10 ring-1 ring-line/60 transition-transform duration-300 ease-smooth group-hover:-translate-y-1 dark:shadow-black/40"
         >
           <Image
             src={book.coverUrl}
