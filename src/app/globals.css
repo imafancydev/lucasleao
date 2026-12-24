@@ -2,6 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --canvas: 245 243 239;
+    --surface: 250 248 245;
+    --surface-muted: 235 231 223;
+    --line: 221 215 204;
+    --ink: 36 33 30;
+    --ink-muted: 102 96 88;
+  }
+
+  .dark {
+    --canvas: 20 20 23;
+    --surface: 27 27 32;
+    --surface-muted: 35 35 42;
+    --line: 46 46 55;
+    --ink: 230 228 223;
+    --ink-muted: 156 152 145;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
+  }
+}
+
+@keyframes smooth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@layer utilities {
+  .animate-smooth-enter {
+    animation: smooth-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-smooth-enter {
+    animation: none;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 0.45rem;
 }
@@ -11,7 +69,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #52525b;
+  background: rgb(var(--line));
   border-radius: 999px;
 }
 
@@ -20,8 +78,8 @@
     display: inline-block;
     background-image: linear-gradient(
       to right,
-      #e100ff 0%,
-      #7f00ff 50%,
+      #c026d3 0%,
+      #7c3aed 50%,
       currentColor 50%,
       currentColor 100%
     );

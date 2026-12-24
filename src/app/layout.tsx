@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-
+import { ReactNode } from "react";
+import { SITE_CONFIG } from "@/config/site";
+import { Container } from "@/components/layout/container";
+import { IpadCursor } from "@/components/shared/ipad-cursor";
+import { ThemeProvider } from "@/components/shared/theme-provider";
 import "./globals.css";
-
-import {ThemeProvider} from "@/components/theme-provider";
-import Container from "@/components/container";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.lucasleao.tech/"),
-  title: { default: "Lucas Leão", template: "%s | Lucas Leão" },
-  description: "desenvolvedor de software",
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: { default: SITE_CONFIG.name, template: `%s | ${SITE_CONFIG.name}` },
+  description: SITE_CONFIG.description,
   openGraph: {
-    title: "Lucas Leão",
-    description: "desenvolvedor de software",
-    url: "https://www.lucasleao.tech/",
-    siteName: "Lucas Leão",
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+    url: SITE_CONFIG.url,
+    siteName: SITE_CONFIG.name,
     locale: "pt_BR",
     type: "website",
   },
@@ -32,27 +33,23 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Lucas Leão",
+    title: SITE_CONFIG.name,
     card: "summary_large_image",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${inter.className} min-h-screen bg-white text-slate-950 antialiased transition-colors dark:bg-zinc-950 dark:text-slate-50`}
+        className={`${inter.className} min-h-screen bg-canvas text-ink antialiased transition-colors duration-300`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <IpadCursor />
           <Container>{children}</Container>
         </ThemeProvider>
       </body>
