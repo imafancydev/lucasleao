@@ -1,6 +1,17 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: rgb(var(--canvas));
+  --color-surface: rgb(var(--surface));
+  --color-surface-muted: rgb(var(--surface-muted));
+  --color-line: rgb(var(--line));
+  --color-ink: rgb(var(--ink));
+  --color-ink-muted: rgb(var(--ink-muted));
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 @layer base {
   :root {
@@ -48,6 +59,27 @@
   .animate-smooth-enter {
     animation: smooth-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  .lucasleao {
+    display: inline-block;
+    background-image: linear-gradient(
+      to right,
+      #c026d3 0%,
+      #7c3aed 50%,
+      currentColor 50%,
+      currentColor 100%
+    );
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 0.5s ease;
+  }
+
+  .lucasleao:hover {
+    background-position: 0% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,26 +103,4 @@
 ::-webkit-scrollbar-thumb {
   background: rgb(var(--line));
   border-radius: 999px;
-}
-
-@layer utilities {
-  .lucasleao {
-    display: inline-block;
-    background-image: linear-gradient(
-      to right,
-      #c026d3 0%,
-      #7c3aed 50%,
-      currentColor 50%,
-      currentColor 100%
-    );
-    background-size: 200% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    transition: background-position 0.5s ease;
-  }
-  .lucasleao:hover {
-    background-position: 0% 0;
-  }
 }
