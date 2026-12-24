@@ -1,28 +1,55 @@
 import type { Metadata } from "next";
-import MainSection from "@/components/mainSection";
-import BookItem from "./_components/book-item";
-import { portfolioBooks } from "@/constants/books";
+import { PORTFOLIO_BOOKS } from "@/data/books";
+import { Book, BookKind } from "@/types/portfolio";
+import { MainSection } from "@/components/layout/main-section";
+import { PageHeader } from "@/components/layout/page-header";
+import { BookItem } from "./_components/book-item";
 
 export const metadata: Metadata = {
   title: "Livros",
 };
 
-const MyBooks = () => {
+interface BookShelfSection {
+  kind: BookKind;
+  heading: string;
+}
+
+const BOOK_SHELF_SECTIONS: BookShelfSection[] = [
+  { kind: "technical", heading: "livros técnicos" },
+  { kind: "non-technical", heading: "livros não técnicos" },
+];
+
+function getBooksByKind(books: Book[], kind: BookKind): Book[] {
+  return books.filter((book) => book.kind === kind);
+}
+
+export default function BooksPage() {
   return (
     <MainSection className="text-2xl">
-      <div className="mb-7 flex flex-col items-center justify-center gap-5 font-bold italic">
-        <h1>Livros</h1>
-        <p className="text-base">
-          livros que estão me ajudando a evoluir na carreira
-        </p>
-      </div>
-      <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {portfolioBooks.map((book) => (
-          <BookItem key={book.id} book={book} />
-        ))}
+      <PageHeader
+        title="Livros"
+        subtitle="leituras que moldaram minha forma de pensar engenharia e produtividade"
+      />
+
+      <div className="mt-10 grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-12">
+        {BOOK_SHELF_SECTIONS.map((section) => {
+          const books = getBooksByKind(PORTFOLIO_BOOKS, section.kind);
+
+          return (
+            <section key={section.kind} className="flex flex-col gap-7">
+              <h2 className="border-b border-line/70 pb-3 text-xl font-bold tracking-tight text-ink">
+                {section.heading}
+              </h2>
+
+              <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
+                {books.map((book) => (
+                  <BookItem key={book.id} book={book} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </MainSection>
   );
-};
-
-export default MyBooks;
+}
